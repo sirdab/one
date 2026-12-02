@@ -87,6 +87,12 @@ await cp(
   path.join(packageRoot, "src/foundation/shadcn-bridge.css"),
   path.join(dist, "shadcn-bridge.css"),
 );
+// The Sirdab style: token overrides that apply under <html data-style="sirdab">.
+// Plain CSS, so it loads after styles.css or inside a host's Tailwind entry.
+await cp(
+  path.join(packageRoot, "src/foundation/sirdab.css"),
+  path.join(dist, "sirdab.css"),
+);
 
 const glue = await readFile(
   path.join(packageRoot, "src/foundation/tailwind.css"),
@@ -111,29 +117,41 @@ await cp(
   path.join(dist, "licenses/tw-animate-css-MIT.txt"),
 );
 
-const fonts = [];
-for (const family of ["inter", "ibm-plex-sans-arabic"]) {
-  const root = path.dirname(
-    require.resolve(`@fontsource/${family}/package.json`),
-  );
-  const weights =
-    family === "inter" ? [300, 400, 500, 600, 700] : [400, 500, 600, 700];
-  for (const weight of weights) {
-    const source = await readFile(path.join(root, `${weight}.css`), "utf8");
-    for (const match of source.matchAll(/url\(\.\/files\/([^)]+)\)/g)) {
-      await cp(
-        path.join(root, "files", match[1]),
-        path.join(dist, "assets/fonts", match[1]),
-      );
+// One stylesheet per style: fonts.css carries the default One faces,
+// sirdab-fonts.css the Sirdab brand faces. Both are optional.
+const fontSets = {
+  "fonts.css": {
+    inter: [300, 400, 500, 600, 700],
+    "ibm-plex-sans-arabic": [400, 500, 600, 700],
+  },
+  "sirdab-fonts.css": {
+    "albert-sans": [300, 400, 500, 600, 700],
+    almarai: [300, 400, 700, 800],
+  },
+};
+for (const [stylesheet, families] of Object.entries(fontSets)) {
+  const fonts = [];
+  for (const [family, weights] of Object.entries(families)) {
+    const root = path.dirname(
+      require.resolve(`@fontsource/${family}/package.json`),
+    );
+    for (const weight of weights) {
+      const source = await readFile(path.join(root, `${weight}.css`), "utf8");
+      for (const match of source.matchAll(/url\(\.\/files\/([^)]+)\)/g)) {
+        await cp(
+          path.join(root, "files", match[1]),
+          path.join(dist, "assets/fonts", match[1]),
+        );
+      }
+      fonts.push(source.replaceAll("./files/", "./assets/fonts/"));
     }
-    fonts.push(source.replaceAll("./files/", "./assets/fonts/"));
+    await cp(
+      path.join(root, "LICENSE"),
+      path.join(dist, "licenses", `${family}-OFL.txt`),
+    );
   }
-  await cp(
-    path.join(root, "LICENSE"),
-    path.join(dist, "licenses", `${family}-OFL.txt`),
-  );
+  await writeFile(path.join(dist, stylesheet), fonts.join("\n"));
 }
-await writeFile(path.join(dist, "fonts.css"), fonts.join("\n"));
 
 await mkdir(path.join(dist, "bin"), { recursive: true });
 await writeFile(

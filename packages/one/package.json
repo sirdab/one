@@ -1,6 +1,6 @@
 {
   "name": "@sirdab/one",
-  "version": "0.1.0-alpha.3",
+  "version": "0.1.0-alpha.4",
   "description": "The design system by Sirdab. React components, light and dark themes, and Arabic support.",
   "type": "module",
   "license": "MIT",
@@ -19,7 +19,8 @@
     "README.md",
     "TOKENS.md",
     "COLORS.md",
-    "FONTS.md"
+    "FONTS.md",
+    "STYLES.md"
   ],
   "sideEffects": [
     "**/*.css"
@@ -63,6 +64,8 @@
     },
     "./styles.css": "./dist/styles.css",
     "./fonts.css": "./dist/fonts.css",
+    "./sirdab.css": "./dist/sirdab.css",
+    "./sirdab-fonts.css": "./dist/sirdab-fonts.css",
     "./tailwind.css": "./dist/tailwind.css",
     "./foundation.css": "./dist/foundation.css",
     "./shadcn-bridge.css": "./dist/shadcn-bridge.css",
