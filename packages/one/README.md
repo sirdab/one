@@ -46,8 +46,8 @@ and `OneProvider`; `/theme-provider`, `/foundation`, `/components/<name>`,
 
 The components come in two styles that share all code and differ only in their
 foundation. The default One style is what Uqail, the TMS and the CRM use. The
-Sirdab style is Sirdab's own brand: Sirdab Blue, Albert Sans and Almarai,
-square corners and no shadows.
+Sirdab style is Sirdab's own brand: Sirdab Black ink, Albert Sans and Almarai
+set light, square corners and flat cards, with Sirdab Blue as the brand ramp.
 
 ```tsx
 import "@sirdab/one/styles.css";

@@ -49,84 +49,90 @@ wins over the layered foundation from anywhere in the import list.
 
 ## What the Sirdab style changes
 
-Values come from the Sirdab brandbook (The Branx, November 2026).
+The reference is the Sirdab brand site (brand.sirdab.com), which is itself
+built on One. It changes very little, and neither does this style. Where the
+brand site and the brand's written rules agree, the style follows both. Where
+the site is silent, One's value stays.
 
-| Area           | One                                   | Sirdab                                                                         | Brandbook source                                               |
-| -------------- | ------------------------------------- | ------------------------------------------------------------------------------ | -------------------------------------------------------------- |
-| Action         | ink (`--primary` is the foreground)   | Sirdab Blue `#2260F8`, white label                                             | "Sirdab Blue is our brand color"; white on blue measures 5.1:1 |
-| Text           | ink `oklch(16.8% 0 0)`                | Sirdab Black `#111113`                                                         | primary palette                                                |
-| Neutrals       | chroma-zero ramp                      | a cool ramp that lands on Light Grey `#F0F0F0` (step 62) and the brand's greys | primary palette, gradient tool                                 |
-| Rail, sunken   | `#FAFAFA`, `#F4F4F4`                  | Light Grey `#F0F0F0`                                                           | "White and Light Grey give space and clarity"                  |
-| Brand ramp     | teal                                  | blue, 300 `#8FB0FF`, 600 `#2260F8`, 900 `#103662`                              | linear blue gradient stops                                     |
-| Corners        | 4 to 24px                             | 0 on the whole scale; `rounded-full` keeps the pill and the circle             | "flat white cards, with square corners"                        |
-| Elevation      | layered shadows                       | none; cards, popovers and dialogs wear a one pixel ring                        | "no shadows"                                                   |
-| Floating panel | frosted, 90% over an 8px blur         | solid                                                                          | flat UI                                                        |
-| Scrim          | a light veil with a 2.5px blur        | Sirdab Black at 45%, no blur                                                   | "add a dark overlay"                                           |
-| Focus          | 1.5px ink                             | 2px Sirdab Blue (the 400 step in dark)                                         | gradient tool                                                  |
-| Latin type     | Inter                                 | Albert Sans                                                                    | typeface                                                       |
-| Arabic type    | IBM Plex Sans Arabic                  | Almarai                                                                        | typeface                                                       |
-| Headings       | medium (500)                          | `heading-xs` regular, `heading-sm` and `heading-md` light with -1% tracking    | typeface hierarchy                                             |
-| Display        | 32, 36 and 48px                       | 32, 48 and 64px, light, -1% tracking                                           | Title 64px and Subtitle 32px                                   |
-| Unread marker  | blue                                  | Signal Orange `#FD6944`                                                        | "orange appears only as a marker"                              |
-| Quiet text     | `--secondary` 4.6:1, `--subtle` 3.4:1 | `--secondary` 5.3:1, `--subtle` 4.6:1                                          | "Every brand piece must meet WCAG 2.2, level AA"               |
+| Area        | One                          | Sirdab                                                         | Source                                                  |
+| ----------- | ---------------------------- | -------------------------------------------------------------- | ------------------------------------------------------- |
+| Ink         | `oklch(16.8% 0 0)`           | Sirdab Black `#111113`                                         | "Type and dark surfaces"                                |
+| Page        | white                        | white, Sirdab Black in dark                                    | "White: base"                                           |
+| Action      | ink (`--primary` is the ink) | ink, so Sirdab Black                                           | the brand site's buttons, switch and slider             |
+| Brand ramp  | teal                         | blue, 300 `#8FB0FF`, 600 `#2260F8`, 900 `#103662`              | Sirdab Blue and the blue gradient stops                 |
+| Corners     | 4 to 24px                    | 0 on the whole scale; `rounded-full` keeps the pill and circle | "square corners"                                        |
+| Card        | a soft layered shadow        | flat, a hairline and no lift                                   | the brand site's outlined cards                         |
+| Latin type  | Inter                        | Albert Sans                                                    | typeface                                                |
+| Arabic type | IBM Plex Sans Arabic         | Almarai                                                        | typeface                                                |
+| Paragraphs  | regular (400)                | light (300): `body-quiet`, `body-lg` and the document default  | "Light is the weight for titles and paragraphs"         |
+| Headings    | medium (500)                 | regular (400)                                                  | the brand site's page and section titles                |
+| Display     | 32, 36 and 48px              | 32, 48 and 64px, light, -1% tracking                           | Subtitle 32px and Title 64px                            |
+| Unread dot  | blue                         | Signal Orange `#FD6944`                                        | "Signal Orange is our accent", the site's orange marker |
 
-Everything not in this table is shared: spacing, control heights, the type
-sizes of the app roles, motion, z layers, status colours, breakpoints, the
-table band, and every interaction.
+Everything not in this table is shared and reads One's value: the neutral
+ramp, borders, the quiet text tiers, the focus ring, menu, popover and dialog
+elevation, the frosted panel and scrim, spacing, control heights, the sizes
+and weights of the dense interface roles (caption, label, body), motion, z
+layers, status colours, breakpoints, and every interaction.
 
 ### Rulings made for this style
 
 These are decisions, written down so they are argued with here and not
 rediscovered in a component.
 
-- **The action is Sirdab Blue.** COLORS.md lets a product point `--primary` at
-  its brand fill. For Sirdab's own brand that ruling is made at the style
-  level. A host that wants the ink action back sets
-  `--primary: var(--foreground)` and `--primary-foreground: var(--background)`
-  on `:root[data-style="sirdab"]`; nothing else depends on the choice.
-- **Blue also marks progress and selection.** Checkbox, radio, switch, slider,
-  progress and the selected calendar day read `--primary`, so they are blue.
-  The brandbook asks for exactly that: "Sirdab Blue marks progress".
-- **The tooltip stays ink.** It is the one place One paints `--primary` as a
-  surface instead of an action. The style re-points `--primary` on
-  `[data-slot="tooltip-content"]` only, so a hint never looks like a button.
-- **Shadows become rings, not nothing.** Card and page are the same white, so
-  a card with no edge at all would vanish. Each shadow token is a one pixel
-  ring in the alpha ramp, which is what One's dark scope already does.
-- **A filled tag is square, a pill stays a pill.** `Badge variant="secondary"`
-  squares off, as in the brandbook's interface studies. Outlined tags, status
-  chips, avatars, switches and radios keep `--radius-full`.
-- **Orange is not a button, a link or a status.** `--signal` exists for the
-  hexagon marker and the unread dot. White on Signal Orange is 2.9:1 and
-  fails, so `--signal-foreground` is Sirdab Black.
-- **Contrast is AA here.** One tunes `--secondary` and `--subtle` by eye and
-  accepts 3.4:1 for placeholders. The brandbook does not, so both move one
-  step darker in this style.
-- **App type keeps its sizes.** The brandbook's hierarchy is for marketing
-  copy and says so ("this is not a web font style guide"). Dense screens keep
-  One's 12, 13 and 14px roles and their weights; only headings and the
-  display tier take the brand's light weight and tracking.
+- **The action is ink, not blue.** Sirdab Blue is the brand colour, and the
+  brand site spends it on brand moments: a panel, a hero tile, the logo. Its
+  buttons, switch and slider are Sirdab Black. A screen where every control
+  is blue stops reading as Sirdab and starts reading as a default theme. A
+  host that wants one blue call to action, as the brand site has, gives that
+  one button `bg-brand text-brand-foreground hover:bg-brand-hover`.
+- **One's neutrals stay.** The brand site keeps One's grey ramp, borders and
+  quiet text tiers, and they sit well beside Sirdab Black. The style does not
+  tint them.
+- **Light Grey is a canvas, not a ramp step.** The brand site puts white
+  cards on a Light Grey `#F0F0F0` canvas. That is a layout choice a host
+  makes, so the colour ships as `--light-grey` and no surface token is
+  re-pointed at it.
+- **Cards are flat, floating layers are not.** The brand asks for flat white
+  cards with square corners and no shadows. `--shadow-card` is a hairline.
+  Menus, popovers and dialogs keep One's elevation, as on the brand site: a
+  layer that floats still has to read as floating.
+- **Every corner on the scale is square.** The brand site squares `xs` to
+  `2xl` and leaves its dialog and popover rounded. The written rule is
+  "square corners", so this style squares the dialog, popover, shell and key
+  cap as well. Badges, avatars, switches and radios keep `--radius-full`.
+- **Light for reading, regular for headings, One's weights for controls.**
+  Paragraph text and the display tier are light. Headings inside an app are
+  regular, as on the brand site's hub. Labels, buttons, captions and table
+  text keep One's weights so dense screens stay legible.
+- **Orange is a marker.** `--signal` is for the hexagon marker, a focal point
+  and the unread dot. White on Signal Orange is 2.9:1 and fails, so
+  `--signal-foreground` is Sirdab Black. It is not a button, a link or a
+  status colour.
 
 ### Tokens only this style defines
 
-| Token                 | Value                                      | Use                                               |
-| --------------------- | ------------------------------------------ | ------------------------------------------------- |
-| `--signal`            | `#FD6944`                                  | the hexagon marker, a focal point, the unread dot |
-| `--signal-foreground` | `#111113`                                  | text on a Signal Orange block                     |
-| `--gradient-brand`    | `#103662`, `#2260F8`, `#0673F0`, `#8FB0FF` | hero and cover backgrounds, sparingly             |
-| `--gradient-signal`   | `#DF6137`, `#FD6944`, `#FFCABD`, `#FFEAE2` | high impact communications only                   |
+| Token                 | Value                                                   | Use                                               |
+| --------------------- | ------------------------------------------------------- | ------------------------------------------------- |
+| `--light-grey`        | `#F0F0F0`                                               | a page canvas behind white cards                  |
+| `--signal`            | `#FD6944`                                               | the hexagon marker, a focal point, the unread dot |
+| `--signal-foreground` | `#111113`                                               | text on a Signal Orange block                     |
+| `--gradient-blue`     | 115 degrees: `#103662`, `#2260F8`, `#0673F0`, `#8FB0FF` | hero and cover backgrounds, sparingly             |
+| `--gradient-orange`   | 115 degrees: `#DF6137`, `#FD6944`, `#FFCABD`, `#FFEAE2` | high impact communications only                   |
 
-They have no Tailwind utility. Use them in a host's own CSS
-(`background: var(--gradient-brand)`), and only inside the Sirdab style.
+The two gradients carry the same names and values as on the brand site. None
+of these has a Tailwind utility. Use them in a host's own CSS
+(`background: var(--gradient-blue)`), and only inside the Sirdab style.
+Sirdab Blue itself is `--brand` (`bg-brand`, `text-brand`).
 
 ## Arabic
 
 Almarai ships four weights: 300, 400, 700 and 800. The Arabic block in
 `sirdab.css` therefore names only those, where One's names 500 for IBM Plex.
 Arabic keeps foundation's script knobs (5% larger, more line height, no
-tracking), which is what the brandbook asks for: "give Arabic more line
-height. Never add tracking". Latin inside Arabic (`lang="en"` or `.latin`)
-returns to Albert Sans and the Latin weights.
+tracking), which is what the brand asks for: "give Arabic more line height.
+Never add tracking". Latin inside Arabic (`lang="en"` or `.latin`) returns to
+Albert Sans and the Latin weights.
 
 ## Changing a style
 
@@ -136,10 +142,8 @@ returns to Albert Sans and the Latin weights.
    declares on `.light` or `.dark`. `src/foundation/tests/sirdab-style.test.ts`
    fails if a scope is missed, because a `.light` or `.dark` island would
    otherwise fall back to the One value.
-2. Do not add a selector that reaches into a component. The two existing
-   exceptions (tooltip, filled tag) re-point a token on the element; they do
-   not set `background` or `border-radius`, so they hold in any cascade layer
-   and under any utility.
+2. Do not add a selector that reaches into a component. The file has none,
+   and a test keeps it that way.
 3. If the difference cannot be expressed as a token value, the component is
    missing a token. Add the token to `foundation.css` with the One value, use
    it in the component, then override it here. That is a design decision for

@@ -73,19 +73,19 @@ This section is for `sirdab-portal` (the merchant and partner portals), which to
 
 ### Theme values
 
-| Portal (Chakra theme)                                              | One, Sirdab style                                                                                |
-| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
-| `primary.500` `#008489` (teal), white label                        | `--primary`, Sirdab Blue `#2260F8`, white label                                                  |
-| `primary.50` / `primary.600` selected tab, selected row            | `--brand-subtle` / `--brand-subtle-foreground`, or the neutral selected wash                     |
-| `gray.50` canvas, white borderless cards                           | white page and cards with a one pixel ring; `bg-surface-sunken` (Light Grey) for a tinted canvas |
-| `gray.200` borders                                                 | `--border`                                                                                       |
-| `gray.500` placeholder, `gray.600` to `gray.900` text              | `text-subtle`, `text-muted-foreground`, `text-foreground`                                        |
-| `red.500` error                                                    | `text-destructive` under the field; no red border or fill                                        |
-| Button radius 8px, weight 600, `textTransform: capitalize`         | square, weight 500, no case transform; write labels in sentence case                             |
-| Field height 40px, `gray.50` fill, 2px `primary.500` focus outline | 40px, transparent fill, Sirdab Blue border plus ring on focus                                    |
-| Menu and popover shadow `10px 15px 50px`                           | a one pixel ring, no shadow                                                                      |
-| Modal radius `3xl`, dark overlay                                   | square dialog, Sirdab Black scrim at 45%                                                         |
-| `secondary` indigo palette, 13 hue palettes                        | no equivalent; see status tags below                                                             |
+| Portal (Chakra theme)                                              | One, Sirdab style                                                                             |
+| ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
+| `primary.500` `#008489` (teal), white label                        | `--primary`, Sirdab Black `#111113`, white label; Sirdab Blue is `--brand`, for brand moments |
+| `primary.50` / `primary.600` selected tab, selected row            | `--brand-subtle` / `--brand-subtle-foreground`, or the neutral selected wash                  |
+| `gray.50` canvas, white borderless cards                           | white cards with a hairline, on white or on a `var(--light-grey)` canvas                      |
+| `gray.200` borders                                                 | `--border`                                                                                    |
+| `gray.500` placeholder, `gray.600` to `gray.900` text              | `text-subtle`, `text-muted-foreground`, `text-foreground`                                     |
+| `red.500` error                                                    | `text-destructive` under the field; no red border or fill                                     |
+| Button radius 8px, weight 600, `textTransform: capitalize`         | square, weight 500, no case transform; write labels in sentence case                          |
+| Field height 40px, `gray.50` fill, 2px `primary.500` focus outline | 40px, transparent fill, ink border plus ring on focus                                         |
+| Menu and popover shadow `10px 15px 50px`                           | One's own layered elevation, square                                                           |
+| Modal radius `3xl`, dark overlay                                   | square dialog, One's light blurred scrim                                                      |
+| `secondary` indigo palette, 13 hue palettes                        | no equivalent; see status tags below                                                          |
 
 ### Components
 

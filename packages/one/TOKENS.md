@@ -5,8 +5,8 @@ remember the four bold rules.
 
 The values quoted here are the default One style. The Sirdab style
 (`data-style="sirdab"`) keeps every rule about which token to use and changes
-what the tokens resolve to: Sirdab Blue for the action, square corners, rings
-for shadows. Read `STYLES.md` for that list.
+what a few tokens resolve to: Sirdab Black ink, a blue brand ramp, square
+corners, flat cards, light paragraphs. Read `STYLES.md` for that list.
 
 ## Surfaces, and THE STACKING RULE
 

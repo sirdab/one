@@ -81,11 +81,16 @@ describe("the Sirdab style is a layer over the same foundation", () => {
       (name) => !known.has(name),
     );
     expect(added.sort()).toEqual([
-      "--gradient-brand",
-      "--gradient-signal",
+      "--gradient-blue",
+      "--gradient-orange",
+      "--light-grey",
       "--signal",
       "--signal-foreground",
     ]);
+  });
+
+  it("never reaches into a component", () => {
+    expect(sirdab.filter(isComponent)).toEqual([]);
   });
 
   it("outranks foundation's own selectors whatever the import order", () => {
@@ -131,7 +136,7 @@ describe("Sirdab tokens resolve in every theme scope", () => {
 
   it("follows foundation onto .dark scopes, on the root and on islands", () => {
     const dark = names.filter((name) => foundationScopes(name).has(".dark"));
-    expect(dark.length).toBeGreaterThan(20);
+    expect(dark.length).toBeGreaterThan(5);
     const missingIsland = dark.filter((name) => !scopes(name).has(DARK_ISLAND));
     expect(missingIsland).toEqual([]);
 
@@ -148,39 +153,47 @@ describe("Sirdab tokens resolve in every theme scope", () => {
     expect(missingRoot).toEqual([]);
   });
 
-  it("keeps the ramp complete, so the gray mirror still lands on brand steps", () => {
-    const steps = (list: Declaration[]): string[] =>
-      [
-        ...new Set(
-          list.filter((d) => /^--ramp-\d+$/.test(d.name)).map((d) => d.name),
-        ),
-      ].sort();
-    expect(steps(sirdab)).toEqual(steps(foundation));
+  it("keeps One's neutral ramp, text tiers and focus ring", () => {
+    const touched = new Set(sirdab.map((d) => d.name));
+    for (const name of touched) {
+      expect(name, name).not.toMatch(/^--(?:ramp|gray)-/);
+    }
+    for (const name of [
+      "--secondary",
+      "--subtle",
+      "--border",
+      "--ring",
+      "--focus-width",
+    ]) {
+      expect(touched.has(name), name).toBe(false);
+    }
   });
 });
 
 describe("Sirdab brand values", () => {
-  it("carries the brandbook's four colours verbatim", () => {
+  it("carries the brand's five colours verbatim", () => {
     expect(valueOf("--brand-600", ROOT)).toBe("#2260f8");
     expect(valueOf("--ink", ROOT)).toBe("#111113");
     expect(valueOf("--background", ROOT)).toBe("#ffffff");
-    expect(valueOf("--ramp-62")).toBe("#f0f0f0");
+    expect(valueOf("--light-grey")).toBe("#f0f0f0");
     expect(valueOf("--signal")).toBe("#fd6944");
     expect(valueOf("--background", ROOT_DARK)).toBe("#111113");
   });
 
-  it("paints the action in Sirdab Blue and keeps the tooltip ink", () => {
-    expect(valueOf("--primary")).toBe("var(--brand-600)");
-    expect(valueOf("--primary-foreground")).toBe("#ffffff");
-    const tooltip = sirdab.filter((d) =>
-      d.selectors.includes(
-        '[data-style="sirdab"] [data-slot="tooltip-content"]',
-      ),
+  it("keeps the action ink: Sirdab Blue is the brand, not every control", () => {
+    const touched = new Set(sirdab.map((d) => d.name));
+    for (const name of [
+      "--primary",
+      "--primary-hover",
+      "--primary-active",
+      "--primary-foreground",
+    ]) {
+      expect(touched.has(name), name).toBe(false);
+    }
+    const primary = foundation.filter(
+      (d) => d.name === "--primary" && d.selectors.includes(":root"),
     );
-    expect(Object.fromEntries(tooltip.map((d) => [d.name, d.value]))).toEqual({
-      "--primary": "var(--foreground)",
-      "--primary-foreground": "var(--background)",
-    });
+    expect(primary.map((d) => d.value)).toEqual(["var(--foreground)"]);
   });
 
   it("squares every corner on the scale and leaves the pill alone", () => {
@@ -202,24 +215,39 @@ describe("Sirdab brand values", () => {
     expect(theme.some((d) => d.name === "--radius-full")).toBe(false);
   });
 
-  it("paints no elevation: every shadow is a one pixel ring", () => {
-    const composed = foundation
-      .filter(
-        (d) =>
-          /^--shadow-(?!l\d|a\d|none)/.test(d.name) &&
-          d.selectors.includes(".dark") &&
-          d.selectors.includes(".light"),
-      )
-      .map((d) => d.name);
-    expect(composed.length).toBeGreaterThan(5);
-    for (const name of composed) {
-      expect(valueOf(name), name).toMatch(
-        /^0 0 0 1px var\(--gray-alpha-\d+\)$/,
-      );
+  it("flattens the card and leaves floating layers their elevation", () => {
+    expect(valueOf("--shadow-card")).toMatch(
+      /^0 0 0 1px var\(--gray-alpha-\d+\)$/,
+    );
+    expect(valueOf("--shadow-card-hover")).toMatch(
+      /^0 0 0 1px var\(--gray-alpha-\d+\)$/,
+    );
+    const shadows = [
+      ...new Set(
+        sirdab.filter((d) => /^--shadow-/.test(d.name)).map((d) => d.name),
+      ),
+    ];
+    expect(shadows.sort()).toEqual(["--shadow-card", "--shadow-card-hover"]);
+    expect(sirdab.some((d) => /-blur$/.test(d.name))).toBe(false);
+  });
+
+  it("sets titles and paragraphs light and keeps interface roles", () => {
+    expect(valueOf("--text-body-quiet-weight")).toBe("300");
+    expect(valueOf("--text-body-lg-weight")).toBe("300");
+    for (const size of ["sm", "md", "lg"]) {
+      expect(valueOf(`--text-display-${size}-weight`), size).toBe("300");
     }
-    expect(valueOf("--popover-blur")).toBe("0px");
-    expect(valueOf("--scrim-blur")).toBe("0px");
-    expect(valueOf("--header-blur")).toBe("0px");
+    for (const size of ["xs", "sm", "md"]) {
+      expect(valueOf(`--text-heading-${size}-weight`), size).toBe("400");
+    }
+    expect(valueOf("--text-display-lg-size-base")).toBe("4rem");
+    expect(valueOf("--text-display-sm-size-base")).toBe("2rem");
+    const rootOnly = new Set(
+      sirdab.filter((d) => d.selectors.includes(ROOT)).map((d) => d.name),
+    );
+    for (const role of ["caption", "label", "body"]) {
+      expect(rootOnly.has(`--text-${role}-weight`), role).toBe(false);
+    }
   });
 
   it("names only the weights Almarai ships in its Arabic block", () => {
@@ -259,14 +287,13 @@ describe("Sirdab brand values", () => {
   });
 });
 
-describe("Sirdab contrast meets WCAG 2.2 AA, as the brandbook requires", () => {
-  const ramp = (step: number): string => valueOf(`--ramp-${step}`);
+describe("Sirdab contrast meets WCAG 2.2 AA, as the brand requires", () => {
   const blue = (step: number): string => valueOf(`--brand-${step}`, ROOT);
   const white = "#ffffff";
   const black = "#111113";
   const lightGrey = "#f0f0f0";
 
-  it("matches the pairs the brandbook measures", () => {
+  it("matches the pairs the brand measures", () => {
     expect(contrastRatio(white, blue(600))).toBeCloseTo(5.1, 1);
     expect(contrastRatio(black, white)).toBeCloseTo(18.9, 1);
     expect(contrastRatio(black, lightGrey)).toBeCloseTo(16.6, 1);
@@ -276,26 +303,7 @@ describe("Sirdab contrast meets WCAG 2.2 AA, as the brandbook requires", () => {
     expect(contrastRatio(black, valueOf("--signal"))).toBeGreaterThan(4.5);
   });
 
-  it("keeps button labels readable through hover and press", () => {
-    for (const step of [600, 700, 800]) {
-      expect(contrastRatio(white, blue(step)), `${step}`).toBeGreaterThan(4.5);
-    }
-  });
-
-  it("clears 4.5:1 for the text tiers in light and dark", () => {
-    expect(valueOf("--secondary")).toBe("var(--gray-650)");
-    expect(valueOf("--subtle")).toBe("var(--gray-600)");
-    expect(contrastRatio(ramp(650), white)).toBeGreaterThan(4.5);
-    expect(contrastRatio(ramp(650), lightGrey)).toBeGreaterThan(4.5);
-    expect(contrastRatio(ramp(600), white)).toBeGreaterThan(4.5);
-    expect(contrastRatio(ramp(350), black)).toBeGreaterThan(4.5);
-    expect(contrastRatio(ramp(400), black)).toBeGreaterThan(4.5);
-  });
-
-  it("clears 3:1 for the focus ring and 4.5:1 for brand text", () => {
-    expect(contrastRatio(blue(600), white)).toBeGreaterThan(3);
-    expect(valueOf("--ring", ROOT_DARK)).toBe("var(--brand-400)");
-    expect(contrastRatio(blue(400), black)).toBeGreaterThan(3);
+  it("clears 4.5:1 for brand text in light and dark", () => {
     expect(contrastRatio(blue(600), white)).toBeGreaterThan(4.5);
     expect(contrastRatio(blue(300), black)).toBeGreaterThan(4.5);
     expect(contrastRatio(blue(800), blue(50))).toBeGreaterThan(4.5);

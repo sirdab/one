@@ -301,8 +301,10 @@ export async function smokeConsumer(url, framework, evidence) {
           document.documentElement.dataset.style = "sirdab";
         });
         const sized = page.getByTestId("sized-button");
-        await expect(sized).toHaveCSS("background-color", "rgb(34, 96, 248)");
+        // The action is ink in both styles; Sirdab's ink is Sirdab Black.
+        await expect(sized).toHaveCSS("background-color", "rgb(17, 17, 19)");
         await expect(sized).toHaveCSS("border-top-left-radius", "0px");
+        await expect(page.locator("body")).toHaveCSS("font-weight", "300");
         const sirdabFonts = await page.evaluate(async () => {
           const latin = await document.fonts.load(
             '16px "Albert Sans"',

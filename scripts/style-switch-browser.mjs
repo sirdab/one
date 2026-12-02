@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { expect } from "@playwright/test";
 
-const SIRDAB_BLUE = "rgb(34, 96, 248)";
 const SIRDAB_BLACK = "rgb(17, 17, 19)";
+const WHITE = "rgb(255, 255, 255)";
 
 const primaryButton = (page) =>
   page.locator('.lookbook-specimens [data-slot="button"]').first();
@@ -22,7 +22,7 @@ async function paint(locator) {
 /**
  * The lookbook switches between One's two styles by setting data-style on
  * the root. Same components, two foundations: this checks that the switch
- * re-points colour, corner, elevation and type, survives a reload without a
+ * re-points ink, corner, card elevation and type, survives a reload without a
  * flash, follows dark mode and Arabic, and never leaks outside the lookbook.
  */
 export async function checkStyleSwitch(browser, origin, artifacts) {
@@ -43,7 +43,7 @@ export async function checkStyleSwitch(browser, origin, artifacts) {
   );
 
   const one = await paint(primaryButton(page));
-  assert.notEqual(one.background, SIRDAB_BLUE, "One keeps the ink action");
+  assert.notEqual(one.background, SIRDAB_BLACK, "One keeps its own ink");
   assert.notEqual(one.radius, "0px", "One keeps its rounded corners");
   assert.match(one.font, /Inter/, "One keeps Inter");
 
@@ -51,10 +51,14 @@ export async function checkStyleSwitch(browser, origin, artifacts) {
   await expect(root).toHaveAttribute("data-style", "sirdab");
   await page.evaluate(() => document.fonts.ready);
   // Colours transition, so wait for the settled value before reading the rest.
-  await expect(primaryButton(page), "Sirdab action is Sirdab Blue").toHaveCSS(
+  await expect(primaryButton(page), "Sirdab action is Sirdab Black").toHaveCSS(
     "background-color",
-    SIRDAB_BLUE,
+    SIRDAB_BLACK,
   );
+  await expect(
+    page.locator("body"),
+    "Sirdab paragraphs are set light",
+  ).toHaveCSS("font-weight", "300");
   const sirdab = await paint(primaryButton(page));
   assert.equal(sirdab.radius, "0px", "Sirdab corners are square");
   assert.match(sirdab.font, /"Albert Sans"/, "Sirdab Latin is Albert Sans");
@@ -84,7 +88,7 @@ export async function checkStyleSwitch(browser, origin, artifacts) {
     '.lookbook-switches [data-style-initial]:visible [aria-checked="true"]',
   );
   await expect(initial).toHaveAttribute("value", "sirdab");
-  await expect(primaryButton(page)).toHaveCSS("background-color", SIRDAB_BLUE);
+  await expect(primaryButton(page)).toHaveCSS("background-color", SIRDAB_BLACK);
   await page.unroute("**/*.js");
   await page.reload();
   await expect(
@@ -92,7 +96,7 @@ export async function checkStyleSwitch(browser, origin, artifacts) {
     "the live control agrees with the stored style",
   ).toHaveAttribute("value", "sirdab");
 
-  // Dark mode: Sirdab Black ground, the action stays Sirdab Blue.
+  // Dark mode: Sirdab Black ground, and the ink action flips to white.
   await page
     .getByRole("radiogroup", { name: "Theme", exact: true })
     .getByRole("radio", { name: "Dark" })
@@ -102,7 +106,7 @@ export async function checkStyleSwitch(browser, origin, artifacts) {
     "background-color",
     SIRDAB_BLACK,
   );
-  await expect(primaryButton(page)).toHaveCSS("background-color", SIRDAB_BLUE);
+  await expect(primaryButton(page)).toHaveCSS("background-color", WHITE);
   await page.screenshot({
     animations: "disabled",
     path: `${artifacts}/style-sirdab-buttons-dark.png`,
@@ -112,16 +116,6 @@ export async function checkStyleSwitch(browser, origin, artifacts) {
     .getByRole("radio", { name: "Light" })
     .click();
   await expect(root).not.toHaveClass(/dark/);
-
-  // The tooltip is an ink chip, not an action, so it must not turn blue.
-  await page.goto(`${origin}/lookbook/en/tooltip/`);
-  await page
-    .locator('.lookbook-specimens [data-slot="tooltip-trigger"]')
-    .first()
-    .hover();
-  const tooltip = page.locator('[data-slot="tooltip-content"]').first();
-  await expect(tooltip).toBeVisible();
-  await expect(tooltip).toHaveCSS("background-color", SIRDAB_BLACK);
 
   // Arabic: Almarai leads, and the Latin rail stays on Albert Sans.
   await page.goto(`${origin}/lookbook/buttons/`);
