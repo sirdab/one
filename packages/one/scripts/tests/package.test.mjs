@@ -132,7 +132,21 @@ test("CSS is precompiled, includes real component utilities and resolves every f
   const fonts = await readFile(path.join(dist, "fonts.css"), "utf8");
   assert.match(fonts, /IBM Plex Sans Arabic/);
   assert.match(fonts, /Inter/);
-  for (const css of [styles, fonts]) {
+  const sirdab = await readFile(path.join(dist, "sirdab.css"), "utf8");
+  assert.match(sirdab, /:root\[data-style="sirdab"\]/);
+  assert.doesNotMatch(
+    sirdab,
+    /@(?:import|source|theme|utility|custom-variant|layer)\b|url\(/,
+  );
+  const sirdabFonts = await readFile(
+    path.join(dist, "sirdab-fonts.css"),
+    "utf8",
+  );
+  assert.match(sirdabFonts, /Albert Sans/);
+  assert.match(sirdabFonts, /Almarai/);
+  assert.doesNotMatch(fonts, /Albert Sans|Almarai/);
+  assert.doesNotMatch(sirdabFonts, /Inter|IBM Plex/);
+  for (const css of [styles, fonts, sirdabFonts]) {
     for (const match of css.matchAll(/url\(["']?([^"')]+)["']?\)/g)) {
       const asset = match[1];
       if (asset.startsWith("data:")) continue;
@@ -152,6 +166,8 @@ test("CSS is precompiled, includes real component utilities and resolves every f
     "vaul-MIT.md",
     "inter-OFL.txt",
     "ibm-plex-sans-arabic-OFL.txt",
+    "albert-sans-OFL.txt",
+    "almarai-OFL.txt",
     "tw-animate-css-MIT.txt",
   ])
     await access(path.join(dist, "licenses", license));

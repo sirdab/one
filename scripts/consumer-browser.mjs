@@ -295,6 +295,61 @@ export async function smokeConsumer(url, framework, evidence) {
           path: join(evidence, `${label}-rtl.png`),
           fullPage: true,
         });
+        // The Sirdab style ships in the same tarball: the stylesheet and its
+        // fonts must resolve from the installed package with no host setup.
+        await page.evaluate(() => {
+          document.documentElement.dataset.style = "sirdab";
+        });
+        const sized = page.getByTestId("sized-button");
+        // The action is ink in both styles; Sirdab's ink is Sirdab Black.
+        await expect(sized).toHaveCSS("background-color", "rgb(17, 17, 19)");
+        await expect(sized).toHaveCSS("border-top-left-radius", "0px");
+        await expect(page.locator("body")).toHaveCSS("font-weight", "300");
+        const sirdabFonts = await page.evaluate(async () => {
+          const latin = await document.fonts.load(
+            '16px "Albert Sans"',
+            "Sirdab",
+          );
+          const arabic = await document.fonts.load('16px "Almarai"', "سرداب");
+          await document.fonts.ready;
+          return [latin, arabic].map((faces) =>
+            faces.map((face) => ({ family: face.family, status: face.status })),
+          );
+        });
+        assert(
+          sirdabFonts.every(
+            (faces) =>
+              faces.length > 0 &&
+              faces.every((face) => face.status === "loaded"),
+          ),
+          `Missing Sirdab font: ${JSON.stringify(sirdabFonts)}`,
+        );
+        const sirdabAxe = await new AxeBuilder({ page })
+          .withTags(["wcag2a", "wcag2aa"])
+          .analyze();
+        await writeFile(
+          join(evidence, `${label}-sirdab-axe.json`),
+          JSON.stringify(sirdabAxe, null, 2),
+        );
+        assert.deepEqual(
+          sirdabAxe.violations
+            .filter((violation) =>
+              ["serious", "critical"].includes(violation.impact ?? ""),
+            )
+            .map((violation) => ({
+              id: violation.id,
+              description: violation.description,
+            })),
+          [],
+          "Serious accessibility violations in the Sirdab style",
+        );
+        await page.screenshot({
+          path: join(evidence, `${label}-sirdab-rtl.png`),
+          fullPage: true,
+        });
+        await page.evaluate(() => {
+          delete document.documentElement.dataset.style;
+        });
         assert.deepEqual(errors, [], "Browser errors or missing assets");
       } catch (error) {
         await page

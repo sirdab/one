@@ -2,6 +2,8 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "@sirdab/one/styles.css";
 import "@sirdab/one/fonts.css";
+import "@sirdab/one/sirdab.css";
+import "@sirdab/one/sirdab-fonts.css";
 import "../shared/layout.css";
 import { Consumer } from "../shared/consumer";
 

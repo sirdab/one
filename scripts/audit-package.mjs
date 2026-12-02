@@ -173,6 +173,8 @@ export function auditFiles(files, sourceFiles = new Map()) {
     "./lib/*",
     "./styles.css",
     "./fonts.css",
+    "./sirdab.css",
+    "./sirdab-fonts.css",
   ];
   for (const key of required) {
     assert(key in manifest.exports, `Missing public export: ${key}`);
@@ -200,7 +202,12 @@ export function auditFiles(files, sourceFiles = new Map()) {
   }
   const checked = [];
   const precompiledCss = new Set(
-    [manifest.exports["./styles.css"], manifest.exports["./fonts.css"]]
+    [
+      manifest.exports["./styles.css"],
+      manifest.exports["./fonts.css"],
+      manifest.exports["./sirdab.css"],
+      manifest.exports["./sirdab-fonts.css"],
+    ]
       .flatMap(targets)
       .map((target) => target.slice(2)),
   );
@@ -353,6 +360,8 @@ export function auditFiles(files, sourceFiles = new Map()) {
     "Emran Alhaddad",
     "Inter Project Authors",
     "IBM",
+    "Albert Sans Project Authors",
+    "Almarai",
   ]) {
     assert(
       notices.includes(attribution),

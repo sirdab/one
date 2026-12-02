@@ -1,0 +1,165 @@
+/* The Sirdab style: the same components on Sirdab's own brand foundation.
+   It applies under <html data-style="sirdab"> and only re-points tokens that
+   foundation.css already owns, so component logic is shared with the default
+   One style.
+
+   The reference is the Sirdab brand site, which is itself built on One. It
+   changes very little, and this file follows it: Sirdab Black ink on white,
+   square corners, Albert Sans and Almarai, light type for titles and
+   paragraphs. The action stays ink. Sirdab Blue is the brand colour, not the
+   colour of every control. One's neutrals, elevation and focus are kept.
+
+   Scopes mirror foundation.css. A token that foundation declares on .light or
+   .dark is declared here on the matching scope too, so a nested island still
+   resolves the Sirdab value. src/foundation/tests/sirdab-style.test.ts pins
+   that. Selectors carry :root or a descendant step so they outrank
+   foundation's own (:root, .light, .dark) whatever the import order. */
+
+:root[data-style="sirdab"],
+[data-style="sirdab"] .light {
+  --background: #ffffff;
+  --ink: #111113;
+
+  --brand-50: #f2f6fe;
+  --brand-100: #e2ecfe;
+  --brand-200: #c5d8fe;
+  --brand-300: #8fb0ff;
+  --brand-400: #5a8fff;
+  --brand-500: #3c77fd;
+  --brand-600: #2260f8;
+  --brand-700: #144ed1;
+  --brand-800: #09429b;
+  --brand-900: #103662;
+}
+
+/* Dark is Sirdab Black, with the brand site's lifted card tone one step up. */
+:root[data-style="sirdab"].dark,
+[data-style="sirdab"] .dark {
+  --background: #111113;
+  --ink: #ffffff;
+
+  --surface-whisper: #141416;
+  --surface-raised: #18181b;
+  --surface-sunken: #1c1c1f;
+}
+
+/* A card is flat: a hairline and no lift. Menus, popovers and dialogs keep
+   One's elevation, because a floating layer still has to read as floating. */
+:root[data-style="sirdab"],
+[data-style="sirdab"] .light,
+[data-style="sirdab"] .dark {
+  --shadow-card: 0 0 0 1px var(--gray-alpha-150);
+  --shadow-card-hover: 0 0 0 1px var(--gray-alpha-300);
+
+  --popover-radius: 0px;
+  --kbd-radius: 0px;
+}
+
+:root[data-style="sirdab"] {
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-shell: 0px;
+  --radius-palette-item: 0px;
+  --radius-modal: 0px;
+  --radius-nested-2xl-12: 0px;
+  --radius-nested-lg-8: 0px;
+  --radius-inset-border: 0px;
+
+  --font-sans:
+    "SaudiRiyal", "Albert Sans", "Almarai", ui-sans-serif, system-ui,
+    -apple-system, sans-serif;
+  --font-arabic: "SaudiRiyal", "Almarai", "Albert Sans", sans-serif;
+  --font-display: var(--font-sans);
+
+  /* Light is the weight for titles and paragraphs. Labels, buttons and the
+     other dense interface roles keep One's weights. */
+  --text-body-quiet-weight: 300;
+  --text-body-lg-weight: 300;
+  --text-body-lg-leading-base: 1.55;
+
+  --text-heading-xs-weight: 400;
+  --text-heading-sm-weight: 400;
+  --text-heading-md-weight: 400;
+
+  --text-display-sm-size-base: 2rem;
+  --text-display-sm-leading-base: 1.3;
+  --text-display-sm-weight: 300;
+  --text-display-sm-tracking-base: -0.01em;
+  --text-display-md-size-base: 3rem;
+  --text-display-md-leading-base: 1.02;
+  --text-display-md-weight: 300;
+  --text-display-md-tracking-base: -0.01em;
+  --text-display-lg-size-base: 4rem;
+  --text-display-lg-leading-base: 1.02;
+  --text-display-lg-weight: 300;
+  --text-display-lg-tracking-base: -0.01em;
+
+  /* Brand accents for a host's own CSS. They have no Tailwind utility. */
+  --light-grey: #f0f0f0;
+  --signal: #fd6944;
+  --signal-foreground: #111113;
+  --gradient-blue: linear-gradient(
+    115deg,
+    #103662,
+    #2260f8 45%,
+    #0673f0 70%,
+    #8fb0ff
+  );
+  --gradient-orange: linear-gradient(
+    115deg,
+    #df6137,
+    #fd6944 40%,
+    #ffcabd 80%,
+    #ffeae2
+  );
+
+  --unread: var(--signal);
+}
+
+/* Almarai ships Light, Regular, Bold and ExtraBold only, so the Arabic roles
+   name weights it has. The brand asks Arabic to match the Latin weight, take
+   more line height and never be tracked; foundation's script knobs already do
+   the last two. */
+:root[data-style="sirdab"]:is([lang="ar"], [dir="rtl"]),
+[data-style="sirdab"] :is([lang="ar"], [dir="rtl"]) {
+  --font-sans: var(--font-arabic);
+  --font-display: var(--font-arabic);
+
+  --text-caption-weight: 400;
+  --text-caption-quiet-weight: 400;
+  --text-label-weight: 400;
+  --text-body-weight: 400;
+  --text-body-quiet-weight: 300;
+  --text-body-lg-weight: 300;
+  --text-heading-xs-weight: 400;
+  --text-heading-sm-weight: 400;
+  --text-heading-md-weight: 400;
+  --text-display-sm-weight: 300;
+  --text-display-md-weight: 300;
+  --text-display-lg-weight: 300;
+}
+
+:root[data-style="sirdab"]:is([lang="ar"], [dir="rtl"])
+  :is([lang="en"], .latin),
+[data-style="sirdab"] :is([lang="ar"], [dir="rtl"]) :is([lang="en"], .latin) {
+  --font-sans:
+    "SaudiRiyal", "Albert Sans", "Almarai", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sans);
+
+  --text-caption-weight: 500;
+  --text-caption-quiet-weight: 400;
+  --text-label-weight: 500;
+  --text-body-weight: 500;
+  --text-body-quiet-weight: 300;
+  --text-body-lg-weight: 300;
+  --text-heading-xs-weight: 400;
+  --text-heading-sm-weight: 400;
+  --text-heading-md-weight: 400;
+  --text-display-sm-weight: 300;
+  --text-display-md-weight: 300;
+  --text-display-lg-weight: 300;
+}

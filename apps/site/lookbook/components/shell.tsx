@@ -13,6 +13,8 @@ import { Toaster } from "@sirdab/one/components/sonner";
 import { SiteHeader } from "../../components/site-header";
 import { LookbookNav } from "./nav";
 import { LocaleSwitcher } from "./locale-switcher";
+import { StyleSwitcher } from "./style-switcher";
+import { applyStyle, storedStyle } from "../style";
 import { lookbookHref } from "../routing";
 import type { LookbookLocale } from "../routing";
 
@@ -46,6 +48,10 @@ export function LookbookShell({
       }
     };
   }, [locale, direction]);
+  useEffect((): (() => void) => {
+    applyStyle(storedStyle(), false);
+    return (): void => applyStyle("one", false);
+  }, []);
   return (
     <Direction.Provider dir="ltr">
       <SidebarProvider
@@ -89,7 +95,10 @@ export function LookbookShell({
               >
                 Lookbook
               </Link>
-              <LocaleSwitcher locale={locale} section={section} />
+              <div className="lookbook-switches">
+                <StyleSwitcher />
+                <LocaleSwitcher locale={locale} section={section} />
+              </div>
             </div>
             <Direction.Provider dir={direction}>
               <Toaster dir={direction} />

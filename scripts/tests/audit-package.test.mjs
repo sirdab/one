@@ -21,6 +21,8 @@ function specimen() {
     };
   exports["./styles.css"] = "./dist/styles.css";
   exports["./fonts.css"] = "./dist/fonts.css";
+  exports["./sirdab.css"] = "./dist/sirdab.css";
+  exports["./sirdab-fonts.css"] = "./dist/sirdab-fonts.css";
   const files = new Map([
     [
       "package.json",
@@ -34,12 +36,14 @@ function specimen() {
     ["LICENSE", "MIT License"],
     [
       "licenses/assets.txt",
-      "Panayiotis Lipiridis; Emran Alhaddad; Inter Project Authors; IBM",
+      "Panayiotis Lipiridis; Emran Alhaddad; Inter Project Authors; IBM; Albert Sans Project Authors; Almarai",
     ],
     ["dist/index.js", "export const value = 1;"],
     ["dist/index.d.ts", "export declare const value: number;"],
     ["dist/styles.css", "button { display: inline-flex; }"],
     ["dist/fonts.css", '@font-face { src: url("./font.woff2"); }'],
+    ["dist/sirdab.css", ':root[data-style="sirdab"] { --radius-lg: 0px; }'],
+    ["dist/sirdab-fonts.css", '@font-face { src: url("./font.woff2"); }'],
     ["dist/font.woff2", "fixture"],
   ]);
   for (const group of ["components", "icons", "hooks", "lib"]) {
