@@ -100,6 +100,22 @@ html[data-theme-preference="system"] [data-theme-initial="system"] {
 .theme-initial * {
   transition: none !important;
 }
+[data-style-initial] {
+  display: none;
+}
+html:not([data-style="sirdab"]) [data-style-initial="one"],
+html[data-style="sirdab"] [data-style-initial="sirdab"] {
+  display: block;
+}
+.style-initial * {
+  transition: none !important;
+}
+.lookbook-switches {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12);
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .header-theme > [data-slot="segmented"] [data-slot="segmented-item"] {

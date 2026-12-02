@@ -7,6 +7,7 @@ import {
 import { checkLookbookLayout } from "./lookbook-layout-browser.mjs";
 import { checkLookbookInteractions } from "./lookbook-interactions-browser.mjs";
 import { checkSitePolish } from "./site-polish-browser.mjs";
+import { checkStyleSwitch } from "./style-switch-browser.mjs";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { readFile, mkdir } from "node:fs/promises";
@@ -63,6 +64,7 @@ try {
   await checkDocsNavigation(browser, origin, artifacts);
   await checkLookbookLayout(browser, origin, artifacts);
   await checkThemeMotion(browser, origin);
+  await checkStyleSwitch(browser, origin, artifacts);
   for (const width of [1440, 390]) {
     await checkThemeRefresh(browser, origin, width);
     const page = await browser.newPage({ viewport: { width, height: 1000 } });
