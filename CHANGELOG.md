@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.0-alpha.4 (unreleased)
+
+A second style. One now carries two foundations under the same components: the default One style (Uqail, the TMS, the CRM) and the Sirdab style, for Sirdab's own brand after the November 2026 rebrand.
+
+- New `@sirdab/one/sirdab.css`: the Sirdab foundation. It applies under `<html data-style="sirdab">` and only re-points tokens `foundation.css` already owns, so no component changed. Sirdab Blue `#2260F8` action, Sirdab Black `#111113` text, a cool neutral ramp on Light Grey `#F0F0F0`, square corners, one pixel rings in place of shadows, solid panels, a Sirdab Blue focus ring and AA text tiers. Light, dark, `.light` and `.dark` islands, Arabic and RTL all follow.
+- New `@sirdab/one/sirdab-fonts.css`: Albert Sans (300 to 700) and Almarai (300, 400, 700, 800), from Fontsource under OFL 1.1, separate from `fonts.css` so a host downloads only its own style's faces.
+- `packages/one/STYLES.md` records what the style changes, the rulings behind it and how to change it. A scope test pins every Sirdab token to the scopes foundation declares it on, and a contrast test pins the pairs the brandbook measures.
+- The lookbook has a Style switch (One, Sirdab), remembered per browser and linkable with `?style=sirdab`. The consumer fixtures install the tarball and check the Sirdab stylesheet and fonts in Next.js and Vite, including an accessibility pass.
+- The migration guide gains a section for moving the Sirdab portals from Chakra UI onto One with the Sirdab style.
+
+The default style is unchanged: a host that does not set `data-style` renders exactly as before.
+
 ## 0.1.0-alpha.3 (unreleased)
 
 - Identity tile tokens: `--tile-{green,purple,blue,teal,amber,rose}-{bg,fg}` in light and dark, mapped to `bg-tile-*-bg` and `text-tile-*-fg`. Transportation colours its workspace and person initials marks with them; without the tokens those marks rendered untinted.

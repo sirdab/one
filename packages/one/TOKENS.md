@@ -3,6 +3,11 @@
 This is the whole system in one sitting. If you remember nothing else,
 remember the four bold rules.
 
+The values quoted here are the default One style. The Sirdab style
+(`data-style="sirdab"`) keeps every rule about which token to use and changes
+what the tokens resolve to: Sirdab Blue for the action, square corners, rings
+for shadows. Read `STYLES.md` for that list.
+
 ## Surfaces, and THE STACKING RULE
 
 **The page is WHITE (`oklch(100% 0 0)`), and every surface on it is a

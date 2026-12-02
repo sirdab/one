@@ -39,6 +39,8 @@ export function App() {
 
 The alpha targets React 19 in Next.js and Vite. Components ship compiled JavaScript, TypeScript declarations and CSS. Consuming an installed package does not require Tailwind, a Next.js transpilation setting or a copy of the package's assets. Font loading is optional: `fonts.css` supplies Inter and IBM Plex Sans Arabic, and the type tokens can be overridden for your own fonts.
 
+One ships two styles over the same components. The default One style serves Uqail, the TMS and the CRM. The Sirdab style carries Sirdab's own brand; import `@sirdab/one/sirdab.css` (and optionally `@sirdab/one/sirdab-fonts.css` for Albert Sans and Almarai) and set `data-style="sirdab"` on `<html>`. See [STYLES.md](packages/one/STYLES.md).
+
 For Arabic, set the document's `lang="ar"` and `dir="rtl"`, and pass `dir="rtl"` to `OneProvider`. The provider supplies direction to portalled controls; the document attributes control text and page layout. Callers supply translated component labels.
 
 The package README documents the supported exports and installation. Check release availability before using an npm install command; development builds can be packed and installed from a local tarball.

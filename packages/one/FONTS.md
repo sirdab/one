@@ -29,6 +29,33 @@ fonts are not redistributed by the package.
   Vite emit the assets under the consuming site's configured base path.
   Consumers do not copy anything into a public directory.
 
+## Albert Sans and Almarai (the Sirdab style)
+
+- **What**: the Sirdab brand faces (brandbook, November 2026). Albert Sans
+  sets Latin, Almarai sets Arabic. They are used only under
+  `data-style="sirdab"`; see `STYLES.md`.
+- **Source**: the root-installed `@fontsource/albert-sans` and
+  `@fontsource/almarai` packages. The repository lockfile records the exact
+  versions used for each build.
+- **Files**: Albert Sans normal weights 300, 400, 500, 600 and 700 (Latin and
+  Latin Extended subsets), and Almarai normal weights 300, 400, 700 and 800
+  (Arabic and Latin subsets), which are all the weights Almarai has. Their
+  WOFF2 and WOFF files are copied unchanged to `dist/assets/fonts/`.
+  `dist/sirdab-fonts.css` retains Fontsource's family names, Unicode ranges
+  and `font-display: swap`; only URLs change. The stylesheet is separate from
+  `fonts.css`, so a host on the One style never downloads a Sirdab face and
+  the other way round.
+- **License**: SIL Open Font License 1.1. Unmodified notices are copied from
+  each installed package to `dist/licenses/albert-sans-OFL.txt` and
+  `dist/licenses/almarai-OFL.txt`, which ship in every tarball. Albert Sans is
+  by The Albert Sans Project Authors (Andreas Rasmussen); Almarai is by
+  Boutros Fonts (Mourad Boutros), copyright Almarai.
+- **Not used**: the TTF files in the brand asset archive. The Fontsource
+  packages carry the same designs as subset web fonts with their license
+  texts, and keep provenance in the lockfile like the other faces.
+- **Serving**: as for Inter and IBM Plex Sans Arabic above. No Google Fonts
+  request is made.
+
 ## SaudiRiyal (`saudi-riyal.woff2` / `.woff`)
 
 - **What**: a single-glyph face carrying U+20C1 SAUDI RIYAL SIGN, loaded

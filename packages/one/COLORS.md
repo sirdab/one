@@ -183,6 +183,12 @@ and that is a product-level ruling, not a call made in a component. Only
 the TMS has made it. The marketing site and everything else keep
 the ink action.
 
+The Sirdab style makes the same ruling for Sirdab's own brand, once, at
+the style level: under `data-style="sirdab"` `--primary` is Sirdab Blue
+(`--brand-600`, `#2260F8`, 5.1:1 under a white label) and the tooltip is
+re-pointed at ink so the one ink surface does not turn blue. See
+`STYLES.md`.
+
 **Why 600 and not 500.** White on `--brand-500` lands around 3:1, which
 fails AA for a 13px label. 600 is the floor at which a white label on a
 teal fill is legible, which is why the token is `--brand-600` and not

@@ -16,6 +16,8 @@ The `.woff2` and `.woff` files come from the Saudi Riyal Font project. Its suppl
 
 Inter, by Rasmus Andersson and the Inter Project Authors, and IBM Plex Sans Arabic, by IBM Corp. and the IBM Plex Project Authors, are distributed through their Fontsource packages under SIL OFL 1.1. The optional `fonts.css` and local font files must ship with the complete corresponding license texts copied from `@fontsource/inter` and `@fontsource/ibm-plex-sans-arabic`. These font files remain under their own licenses.
 
+Albert Sans, by The Albert Sans Project Authors, and Almarai, by Boutros Fonts (copyright Almarai), are distributed the same way for the Sirdab style, under SIL OFL 1.1. The optional `sirdab-fonts.css` and its font files must ship with the complete license texts copied from `@fontsource/albert-sans` and `@fontsource/almarai`.
+
 ## Component foundations and runtime dependencies
 
 The component structures build on shadcn/ui (MIT, shadcn), Radix UI (MIT, WorkOS) and other declared dependencies. Packages installed as dependencies carry their own license notices. Review the packed dependency tree alongside package notices before a release.

@@ -4,7 +4,7 @@ Built on [shadcn/ui](https://ui.shadcn.com/), with Sirdab’s shared foundations
 typography, Arabic and RTL support. Familiar components, brought together as One.
 
 React components and semantic design tokens with light, dark and system themes,
-Arabic typography and RTL behavior. Alpha package: `@sirdab/one@0.1.0-alpha.1`.
+Arabic typography and RTL behavior. Alpha package: `@sirdab/one@0.1.0-alpha.4`.
 
 ```tsx
 import "@sirdab/one/styles.css";
@@ -41,6 +41,27 @@ React Server Component. Use component subpaths to keep charts, editors and
 phone assets out of unrelated dependency graphs. The root exports components
 and `OneProvider`; `/theme-provider`, `/foundation`, `/components/<name>`,
 `/icons/<name>`, `/hooks/<name>` and `/lib/<name>` are also available.
+
+## Two styles
+
+The components come in two styles that share all code and differ only in their
+foundation. The default One style is what Uqail, the TMS and the CRM use. The
+Sirdab style is Sirdab's own brand: Sirdab Blue, Albert Sans and Almarai,
+square corners and no shadows.
+
+```tsx
+import "@sirdab/one/styles.css";
+import "@sirdab/one/sirdab.css";
+import "@sirdab/one/sirdab-fonts.css"; // Optional if you already load the font families.
+```
+
+```html
+<html lang="ar" dir="rtl" data-style="sirdab"></html>
+```
+
+`sirdab.css` does nothing until the root carries `data-style="sirdab"`. A host
+that runs Tailwind v4 imports it beside `foundation.css`, in the same layer.
+[STYLES.md](./STYLES.md) lists what the style changes and why.
 
 ## Styles and assets
 
